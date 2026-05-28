@@ -1,0 +1,12 @@
+@EndUserText.label: 'Access control E-Invoice Easy'
+@MappingRole: true
+
+define role  ZC_EINV_HDR {
+    grant
+        select
+            on
+                ZC_EINV_HDR
+                    where
+                        inheriting conditions from entity ZR_EINV_HDR;
+                        
+}

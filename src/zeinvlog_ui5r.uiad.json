@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "E-Invoice Log",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "E-Invoice Log"
+  },
+  "ui5AppDetails": {
+    "appId": "app.einv.zeinvlog"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_977815075B93F576C6FB48ADC36B456B78C8558F_TM",
+    "semanticObject": "InvoiceLog",
+    "action": "display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_977815075B93F576C6FB48ADC36B456B78C8558F_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "E-Invoice Log",
+        "subtitle": "ZEINV_LOG"
+      }
+    }
+  ]
+}

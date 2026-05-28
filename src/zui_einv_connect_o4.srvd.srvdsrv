@@ -1,0 +1,12 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_EINV_CONNECT'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_EINV_CONNECT'
+  }
+}
+define service ZUI_EINV_CONNECT_O4
+  provider contracts odata_v4_ui {
+  expose ZC_EINV_CONNECT as Connection;
+}

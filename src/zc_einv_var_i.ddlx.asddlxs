@@ -1,0 +1,150 @@
+@Metadata.layer: #CORE
+@UI.headerInfo.title.type: #STANDARD
+@UI.headerInfo.title.value: 'Line'
+@UI.headerInfo.description.type: #STANDARD
+@UI.headerInfo.description.value: 'VariantName'
+annotate entity ZC_EINV_VAR_I with
+{
+  @UI.facet: [ {
+    label: 'General Information',
+    id: 'GeneralInfo',
+    purpose: #STANDARD,
+    position: 10 ,
+    type: #IDENTIFICATION_REFERENCE
+    }]
+
+  @UI.identification: [ {
+  position: 10
+  } ]
+  @UI.lineItem: [ {
+    position: 10,
+    hidden: true
+  } ]
+  @UI.selectionField: [ {
+    position: 10
+  } ]
+  VariantName;
+
+  @UI.identification: [ {
+  position: 20
+  } ]
+  @UI.lineItem: [ {
+    position: 20
+  } ]
+  @UI.selectionField: [ {
+    position: 20
+  } ]
+  Line;
+  
+
+  @UI.identification: [ {
+  position: 30, label: 'Option'
+  } ]
+  @UI.lineItem: [ {
+    position: 30, label: 'Option'
+  } ]
+  @UI.selectionField: [ {
+    position: 30
+  } ]
+  Zoption;
+
+  @UI.identification: [ {
+    position: 40, label: 'Sign'
+  } ]
+  @UI.lineItem: [ {
+    position: 40, label: 'Sign'
+  } ]
+  @UI.selectionField: [ {
+    position: 40
+  } ]
+  Zsign;
+
+  @UI.identification: [ {
+    position: 50, label: 'Low Value'
+  } ]
+  @UI.lineItem: [ {
+    position: 50, label: 'Low Value'
+  } ]
+  @UI.selectionField: [ {
+    position: 50
+  } ]
+  Zlow;
+
+  @UI.identification: [ {
+    position: 60, label: 'High Value'
+  } ]
+  @UI.lineItem: [ {
+    position: 60, label: 'High Value'
+  } ]
+  @UI.selectionField: [ {
+    position: 60
+  } ]
+  Zhigh;
+
+  @UI.identification: [ {
+    position: 70, label: 'Description'
+  } ]
+  @UI.lineItem: [ {
+    position: 70, label: 'Description'
+  } ]
+  @UI.selectionField: [ {
+    position: 70
+  } ]
+  ValueDesc;
+
+  @UI.identification: [ {
+    position: 80
+  } ]
+  @UI.lineItem: [ {
+    position: 80
+  } ]
+  @UI.selectionField: [ {
+    position: 80
+  } ]
+  CreatedBy;
+
+  @UI.identification: [ {
+    position: 90
+  } ]
+  @UI.lineItem: [ {
+    position: 90
+  } ]
+  @UI.selectionField: [ {
+    position: 90
+  } ]
+  CreatedAt;
+
+  @UI.identification: [ {
+    position: 100
+  } ]
+  @UI.lineItem: [ {
+    position: 100
+  } ]
+  @UI.selectionField: [ {
+    position: 100
+  } ]
+  LocalLastChangedBy;
+
+  @UI.identification: [ {
+    position: 110
+  } ]
+  @UI.lineItem: [ {
+    position: 110
+  } ]
+  @UI.selectionField: [ {
+    position: 110
+  } ]
+  LocalLastChangedAt;
+
+  @UI.identification: [ {
+    position: 120
+  } ]
+  @UI.lineItem: [ {
+    position: 120
+  } ]
+  @UI.selectionField: [ {
+    position: 120
+  } ]
+  LastChangedAt;
+
+}

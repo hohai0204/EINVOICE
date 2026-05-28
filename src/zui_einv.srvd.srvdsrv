@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition O4 for E-Invoice App'
+define service ZUI_EINV {
+  expose ZC_EINV_HDR as Invoice;
+  expose ZC_EINV_LOG as InvoiceLog;
+}

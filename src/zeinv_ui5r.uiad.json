@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "E-Invoice App",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "E-Invoice App"
+  },
+  "ui5AppDetails": {
+    "appId": "app.einv.zeinv"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_78F853721EBF6302A1741205A3EBC71A824C3F03_TM",
+    "semanticObject": "Invoice",
+    "action": "display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_78F853721EBF6302A1741205A3EBC71A824C3F03_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "E-Invoice App",
+        "subtitle": "ZEINV"
+      }
+    }
+  ]
+}

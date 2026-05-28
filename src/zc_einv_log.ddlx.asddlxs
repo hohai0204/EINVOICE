@@ -1,0 +1,292 @@
+@Metadata.layer: #CORE
+
+@UI: { 
+    createHidden: true,
+    updateHidden: true,
+    deleteHidden: true,
+    headerInfo: {
+        title: { type: #STANDARD, value: 'Uuid' },
+        description: { type: #STANDARD, value: 'Ikey' },
+        typeName: 'Log',
+        typeNamePlural: 'Logs'
+    },
+  /* Presentation Variant */
+  presentationVariant: [{
+    sortOrder: [
+      { by: 'LastChangedAt',  direction: #DESC }
+    ],
+
+    visualizations: [{ type: #AS_LINEITEM }]
+  }]
+}
+
+annotate view ZC_EINV_LOG with
+{
+  @UI.facet: [ {
+    label: 'General Information', 
+    id: 'GeneralInfo', 
+    purpose: #STANDARD, 
+    position: 10 , 
+    type: #IDENTIFICATION_REFERENCE
+  } ]
+  @UI.identification: [ {
+    position: 10 
+  } ]
+  @UI.lineItem: [ {
+    position: 10 
+  } ]
+  @UI.selectionField: [ {
+    position: 10 
+  } ]
+  Uuid;
+  
+  @EndUserText.label: 'Ikey'
+  @UI.identification: [ {
+    position: 20 ,
+    label: 'Ikey'
+  } ]
+  @UI.lineItem: [ {
+    position: 20 ,
+    label: 'Ikey'
+  } ]
+  @UI.selectionField: [ {
+    position: 20 
+  } ]
+  Ikey;
+  
+  @EndUserText.label: 'Domain'
+  @UI.identification: [ {
+    position: 30 , 
+    label: 'Domain'
+  } ]
+  @UI.lineItem: [ {
+    position: 30 , 
+    label: 'Domain'
+  } ]
+  @UI.selectionField: [ {
+    position: 30 
+  } ]
+  Zdomain;
+  
+  @EndUserText.label: 'Uri Path'
+  @UI.identification: [ {
+    position: 40 , 
+    label: 'Uri Path'
+  } ]
+  @UI.lineItem: [ {
+    position: 40 , 
+    label: 'Uri Path'
+  } ]
+  @UI.selectionField: [ {
+    position: 40 
+  } ]
+  UriPath;
+  
+  @EndUserText.label: 'Request'
+  @UI.identification: [ {
+    position: 50 , 
+    label: 'Request'
+  } ]
+  @UI.lineItem: [ {
+    position: 50 , 
+    label: 'Request'
+  } ]
+  @UI.selectionField: [ {
+    position: 50 
+  } ]
+  @UI.hidden: true
+  Request;
+  
+  @EndUserText.label: 'Response'
+  @UI.identification: [ {
+    position: 60 , 
+    label: 'Response'
+  } ]
+  @UI.lineItem: [ {
+    position: 60 , 
+    label: 'Response'
+  } ]
+  @UI.selectionField: [ {
+    position: 60 
+  } ]
+  @UI.hidden: true
+  Response;
+  
+  @EndUserText.label: 'HttpCode'
+  @UI.identification: [ {
+    position: 70 , 
+    label: 'HttpCode'
+  } ]
+  @UI.lineItem: [ {
+    position: 70 , 
+    label: 'HttpCode'
+  } ]
+  @UI.selectionField: [ {
+    position: 70 
+  } ]
+  HttpCode;
+  
+  @EndUserText.label: 'FieldExt1'
+  @UI.identification: [ {
+    position: 80 , 
+    label: 'FieldExt1'
+  } ]
+  @UI.lineItem: [ {
+    position: 80 , 
+    label: 'FieldExt1'
+  } ]
+  @UI.selectionField: [ {
+    position: 80 
+  } ]
+  @UI.hidden: true
+  FieldExt1;
+  
+//  @EndUserText.label: 'FieldExt2'
+//  @UI.identification: [ {
+//    position: 90 , 
+//    label: 'FieldExt2'
+//  } ]
+//  @UI.lineItem: [ {
+//    position: 90 , 
+//    label: 'FieldExt2'
+//  } ]
+//  @UI.selectionField: [ {
+//    position: 90 
+//  } ]
+//  @UI.hidden: true
+//  FieldExt2;
+//  
+//  @EndUserText.label: 'FieldExt3'
+//  @UI.identification: [ {
+//    position: 100 , 
+//    label: 'FieldExt3'
+//  } ]
+//  @UI.lineItem: [ {
+//    position: 100 , 
+//    label: 'FieldExt3'
+//  } ]
+//  @UI.selectionField: [ {
+//    position: 100 
+//  } ]
+//  @UI.hidden: true
+//  FieldExt3;
+//  
+//  @EndUserText.label: 'FieldExt4'
+//  @UI.identification: [ {
+//    position: 110 , 
+//    label: 'FieldExt4'
+//  } ]
+//  @UI.lineItem: [ {
+//    position: 110 , 
+//    label: 'FieldExt4'
+//  } ]
+//  @UI.selectionField: [ {
+//    position: 110 
+//  } ]
+//  @UI.hidden: true
+//  FieldExt4;
+//  
+//  @EndUserText.label: 'FieldExt5'
+//  @UI.identification: [ {
+//    position: 120 , 
+//    label: 'FieldExt5'
+//  } ]
+//  @UI.lineItem: [ {
+//    position: 120 , 
+//    label: 'FieldExt5'
+//  } ]
+//  @UI.selectionField: [ {
+//    position: 120 
+//  } ]
+//  @UI.hidden: true
+//  FieldExt5;
+  
+  @EndUserText.label: 'Request'
+  @UI.identification: [ {
+    position: 121 , 
+    label: 'Request Body'
+  } ]
+  @UI.lineItem: [ {
+    position: 121 , 
+    label: 'Request Body'
+  } ]
+  RequestAttachment;
+  
+  @UI.hidden: true
+  RequestFilename;
+  
+  @UI.hidden: true
+  RequestMimetype;
+  
+  @EndUserText.label: 'Response'
+  @UI.identification: [ {
+    position: 122 , 
+    label: 'Response Body'
+  } ]
+  @UI.lineItem: [ {
+    position: 122 , 
+    label: 'Response Body'
+  } ]
+  ResponseAttachment;
+  
+  @UI.hidden: true
+  ResponseFilename;
+  
+  @UI.hidden: true
+  ResponseMimetype;
+  
+  @UI.identification: [ {
+    position: 130 
+  } ]
+  @UI.lineItem: [ {
+    position: 130 
+  } ]
+  @UI.selectionField: [ {
+    position: 130 
+  } ]
+  CreatedBy;
+  
+  @UI.identification: [ {
+    position: 140 
+  } ]
+  @UI.lineItem: [ {
+    position: 140 
+  } ]
+  @UI.selectionField: [ {
+    position: 140 
+  } ]
+  CreatedAt;
+  
+  @UI.identification: [ {
+    position: 150 
+  } ]
+  @UI.lineItem: [ {
+    position: 150 
+  } ]
+  @UI.selectionField: [ {
+    position: 150 
+  } ]
+  LocalLastChangedBy;
+  
+  @UI.identification: [ {
+    position: 160 
+  } ]
+  @UI.lineItem: [ {
+    position: 160 
+  } ]
+  @UI.selectionField: [ {
+    position: 160 
+  } ]
+  LocalLastChangedAt;
+  
+  @UI.identification: [ {
+    position: 170 
+  } ]
+  @UI.lineItem: [ {
+    position: 170 
+  } ]
+  @UI.selectionField: [ {
+    position: 170 
+  } ]
+  LastChangedAt;
+}

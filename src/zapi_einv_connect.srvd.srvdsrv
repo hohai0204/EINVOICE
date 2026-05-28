@@ -1,0 +1,4 @@
+@EndUserText.label: 'API E-Invoice Connect'
+define service Zapi_einv_connect {
+  expose ZC_EINV_CONNECT as eInvConnect;
+}

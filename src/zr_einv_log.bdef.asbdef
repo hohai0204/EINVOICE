@@ -1,0 +1,58 @@
+managed implementation in class ZBP_R_EINV_LOG unique;
+strict ( 2 );
+with draft;
+define behavior for ZR_EINV_LOG alias InvoiceLog
+persistent table   ztb_einv_log_v1
+draft table ztb_einv_log_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+{
+
+  field ( readonly )
+  CreatedBy,
+  CreatedAt,
+  LocalLastChangedBy,
+  LocalLastChangedAt,
+  LastChangedAt;
+
+  //  field ( readonly : update )
+  field ( readonly, numbering : managed ) Uuid;
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ztb_einv_log_v1
+    {
+      Uuid               = uuid;
+      Ikey               = ikey;
+      Zdomain            = zdomain;
+      UriPath            = uri_path;
+      Request            = request;
+      Response           = response;
+      HttpCode           = http_code;
+      FieldExt1          = field_ext_1;
+//      FieldExt2          = field_ext_2;
+//      FieldExt3          = field_ext_3;
+//      FieldExt4          = field_ext_4;
+//      FieldExt5          = field_ext_5;
+      RequestAttachment  = request_attachment;
+      RequestFilename    = request_filename;
+      RequestMimetype    = request_mimetype;
+      ResponseAttachment  = response_attachment;
+      ResponseFilename    = response_filename;
+      ResponseMimetype    = response_mimetype;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+}

@@ -1,0 +1,25 @@
+projection implementation in class ZBP_C_EINV_HDR unique;
+strict ( 2 );
+//use draft;
+define behavior for ZC_EINV_HDR alias Invoice
+use etag
+
+{
+  use create;
+  use update;
+  use delete;
+
+//  use action Edit;
+//  use action Activate;
+//  use action Discard;
+//  use action Resume;
+//  use action Prepare;
+
+  use action GetPdf;
+  use action CreateInvoice;
+  use action AdjustInvoice;
+  use action ReplaceInvoice;
+  use action DeleteInvoiceDraft;
+  use action PreviewInvoice;
+  use action RefreshInvoiceStatus;
+}

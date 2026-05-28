@@ -1,0 +1,85 @@
+managed implementation in class ZBP_R_EINV_HDR unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZR_EINV_HDR alias Invoice
+with additional save and cleanup
+persistent table ztb_einv_hdr
+draft table ztb_einv_hdr_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global, instance )
+
+{
+  field ( mandatory : create )
+  CompanyCode,
+  FiscalYear,
+  AccountingDocument;
+
+  field ( readonly )
+  CreatedBy,
+  CreatedAt,
+  LocalLastChangedBy,
+  LocalLastChangedAt,
+  LastChangedAt;
+
+  field ( readonly : update )
+  CompanyCode,
+  FiscalYear,
+  AccountingDocument;
+
+
+  create;
+  update ( precheck );
+  delete;
+
+  determination updatePdf on save { create; update; }
+
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit with additional implementation;
+  draft action Resume with additional implementation;
+  draft determine action Prepare
+  {
+    determination ( always ) updatePdf;
+  }
+
+  action ( features : instance ) GetPdf result [1] $self;
+  action ( features : instance ) CreateInvoice result [1] $self;
+  action ( features : instance ) AdjustInvoice result [1] $self;
+  action ( features : instance ) ReplaceInvoice result [1] $self;
+  action ( features : instance ) DeleteInvoiceDraft result [1] $self;
+  action ( features : instance ) PreviewInvoice result [1] $self;
+  action ( features : instance ) RefreshInvoiceStatus result [1] $self;
+
+
+
+  side effects
+  {
+    //    action GetPdf affects field Filename, field Mimetype, field Attachment;
+    action PreviewInvoice affects field Filename, field Mimetype, field Attachment;
+  }
+
+  mapping for ztb_einv_hdr
+    {
+      CompanyCode        = company_code;
+      FiscalYear         = fiscal_year;
+      AccountingDocument = accounting_document;
+      Ikey               = ikey;
+      Serial             = serial;
+      InvoiceNo          = invoice_no;
+      TypeDataSource     = type_data_source;
+      Message            = message;
+      SapStatus          = sap_status;
+      EasyStatus         = easy_status;
+      Attachment         = attachment;
+      Filename           = file_name;
+      MimeType           = mime_type;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+}

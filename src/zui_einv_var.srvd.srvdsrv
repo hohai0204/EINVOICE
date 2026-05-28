@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition for EInvoice Variant'
+define service ZUI_EINV_VAR {
+  expose ZC_EINV_VAR   as Variant;
+  expose ZC_EINV_VAR_I as VariantItem;
+}

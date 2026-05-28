@@ -1,0 +1,492 @@
+@Metadata.layer: #CORE
+@UI: {
+
+    createHidden: true,
+    deleteHidden: true,
+    updateHidden:true,
+
+  /* Header Information */
+
+  headerInfo: {
+        typeName: 'E-Invoice Journal Entry',
+        typeNamePlural: 'Journal Entries',
+        title: { type: #STANDARD, value: 'AccountingDocument' },
+        description: { type: #STANDARD, value: 'Ikey' }
+  },
+
+
+  /* Presentation Variant */
+  presentationVariant: [{
+    sortOrder: [
+      { by: 'PostingDate',  direction: #DESC },
+      { by: 'AccountingDocument',  direction: #DESC }
+    ],
+
+    visualizations: [{ type: #AS_LINEITEM }]
+  }]
+}
+
+annotate view ZC_EINV_HDR with
+{
+
+  @UI.facet: [ {
+    label: 'General Information',
+    id: 'GeneralInfo',
+    purpose: #STANDARD,
+    position: 10 ,
+    type: #IDENTIFICATION_REFERENCE
+  }
+  //  , {
+  //    label: 'Logs',
+  //    id: 'logs',
+  //    purpose: #STANDARD,
+  //    position: 20 ,
+  //    type: #LINEITEM_REFERENCE,
+  //    targetElement: '_InvoiceLog'
+  //  }
+  ]
+
+  // Define the General Information fieldGroup
+  //  @UI.facet: [ {
+  //      id: 'GeneralInfo',
+  //      type: #FIELDGROUP_REFERENCE,
+  //      targetQualifier: 'GeneralInfo',
+  //      label: 'General Information',
+  //      position: 10
+  //    } ]
+
+  @EndUserText.label: 'Company Code'
+  @UI.identification: [ {
+    position: 10 ,
+    label: 'Company Code'
+  } ]
+  @UI.lineItem: [ {
+    position: 10 ,
+    label: 'Company Code'
+  } ]
+  @UI.selectionField: [ {
+    position: 10
+  } ]
+  @Consumption.filter.defaultValue: '1100'
+  CompanyCode;
+
+  @EndUserText.label: 'Fiscal Year'
+  @UI.identification: [ {
+    position: 20 ,
+    label: 'Fiscal Year'
+  } ]
+  @UI.lineItem: [ {
+    position: 20 ,
+    label: 'Fiscal Year'
+  } ]
+  @UI.selectionField: [ {
+    position: 20
+  } ]
+  @UI.hidden: true
+  FiscalYear;
+
+  @EndUserText.label: 'Posting Date'
+  @UI.identification: [ {
+    position: 21
+  } ]
+  @UI.lineItem: [ {
+    position: 21
+  } ]
+  @UI.selectionField: [ {
+    position: 21
+  } ]
+  PostingDate;
+
+  @EndUserText.label: 'Journal Entry'
+  @UI.identification: [ {
+    position: 30
+  } ]
+  @UI.lineItem: [ {
+    position: 30
+  //    type: #WITH_INTENT_BASED_NAVIGATION
+  //    semanticObjectAction: 'manageV2',
+  //    semanticObjectBinding: [{
+  //        element: 'CompanyCode',
+  //        localElement: 'CompanyCode'
+  //     }, {
+  //        element: 'FiscalYear',
+  //        localElement: 'FiscalYear'
+  //     }, {
+  //        element: 'AccountingDocument',
+  //        localElement: 'AccountingDocument'
+  //     }]
+  } ]
+  @UI.selectionField: [ {
+    position: 30
+
+  } ]
+  @Consumption.semanticObject: 'AccountingDocument'
+  @Consumption.semanticObjectMapping.additionalBinding: [{
+        element: 'CompanyCode',
+        localElement: 'CompanyCode'
+     }, {
+        element: 'FiscalYear',
+        localElement: 'FiscalYear'
+     }, {
+        element: 'AccountingDocument',
+        localElement: 'AccountingDocument'
+     }]
+//  @Consumption.filter.mandatory: true
+  AccountingDocument;
+
+  @EndUserText.label: 'Journal Entry Type'
+  @UI.identification: [ {
+    position: 40
+  } ]
+  @UI.lineItem: [ {
+    position: 40
+  } ]
+  @UI.selectionField: [ {
+    position: 40
+  } ]
+  AccountingDocumentType;
+
+  @EndUserText.label: 'Billing Document'
+  @UI.identification: [ {
+    position: 50
+  } ]
+  @UI.lineItem: [ {
+    position: 50
+  } ]
+  @UI.selectionField: [ {
+    position: 50
+  } ]
+  @Consumption.semanticObject: 'BillingDocument'
+  @Consumption.semanticObjectMapping.additionalBinding: [{
+        element: 'BillingDocument',
+        localElement: 'BillingDocument'
+     }]
+  BillingDocument;
+
+  @EndUserText.label: 'Billing Document Type'
+  @UI.identification: [ {
+    position: 60
+  } ]
+  @UI.lineItem: [ {
+    position: 60
+  } ]
+  @UI.selectionField: [ {
+    position: 60
+  } ]
+  BillingDocumentType;
+
+  @UI.fieldGroup: [{ qualifier: 'GeneralInfo', position: 70 }]
+  @EndUserText.label: 'Số HDDT'
+  @UI.identification: [ {
+    position: 70
+  } ]
+  @UI.lineItem: [ {
+    position: 70
+  } ]
+  @UI.selectionField: [ {
+    position: 70
+  } ]
+  DocumentReferenceID;
+
+
+  @EndUserText.label: 'Số HDDT gốc (Thay thế)'
+  @UI.identification: [ {
+    position: 80
+  } ]
+  @UI.lineItem: [ {
+    position: 80
+  } ]
+  @UI.selectionField: [ {
+    position: 80
+  } ]
+  Reference3ID;
+
+
+  @EndUserText.label: 'Số HDDT gốc (Điều chỉnh)'
+  @UI.identification: [ {
+    position: 90
+  } ]
+  @UI.lineItem: [ {
+    position: 90
+  } ]
+  @UI.selectionField: [ {
+    position: 90
+  } ]
+  Reference4ID;
+
+
+  @EndUserText.label: 'Chứng từ bị huỷ'
+  @UI.identification: [ {
+  //   qualifier: 'GeneralInfo',
+    position: 100,
+    label: 'Chứng từ bị huỷ'
+  } ]
+  @UI.lineItem: [ {
+    position: 100,
+    label: 'Chứng từ bị huỷ'
+  } ]
+  @UI.selectionField: [ {
+    position: 100
+  } ]
+  IsReversed;
+
+  @EndUserText.label: 'Khách hàng'
+  @UI.identification: [ {
+    position: 110,
+    label: 'Khách hàng'
+  } ]
+  @UI.lineItem: [ {
+    position: 110,
+    label: 'Khách hàng'
+  } ]
+  @UI.selectionField: [ {
+    position: 110
+  } ]
+  Customer;
+
+  @EndUserText.label: 'Tên khách hàng'
+  @UI.identification: [ {
+    position: 110
+  } ]
+  @UI.lineItem: [ {
+    position: 110
+  } ]
+  @UI.selectionField: [ {
+    position: 110
+  } ]
+  CustomerName;
+
+  @EndUserText.label: 'Địa chỉ'
+  @UI.identification: [ {
+    position: 120
+  } ]
+  @UI.lineItem: [ {
+    position: 120
+  } ]
+  @UI.selectionField: [ {
+    position: 120
+  } ]
+  CustomerAddress;
+
+  @EndUserText.label: 'Số tài khoản'
+  @UI.identification: [ {
+    position: 130
+  } ]
+  @UI.lineItem: [ {
+    position: 130
+  } ]
+  @UI.selectionField: [ {
+    position: 130
+  } ]
+  STK;
+
+  @EndUserText.label: 'Phương thức thanh toán'
+  @UI.identification: [ {
+    position: 131
+  } ]
+  @UI.lineItem: [ {
+    position: 131
+  } ]
+  @UI.selectionField: [ {
+    position: 131
+  } ]
+  PaymentMethodsList;
+
+  @EndUserText.label: 'Loại hoá đơn'
+  @UI.identification: [ {
+    position: 140
+  } ]
+  @UI.lineItem: [ {
+    position: 140
+  } ]
+  @UI.selectionField: [ {
+    position: 140
+  } ]
+  InvType;
+
+  @EndUserText.label: 'Loại điều chỉnh'
+  @UI.identification: [ {
+    position: 150
+  } ]
+  @UI.lineItem: [ {
+    position: 150
+  } ]
+  @UI.selectionField: [ {
+    position: 150
+  } ]
+  LoaiDieuChinh;
+
+  @EndUserText.label: 'Tổng tiền sau thuế'
+  @UI.identification: [ {
+    position: 160
+  } ]
+  @UI.lineItem: [ {
+    position: 160
+  } ]
+  @UI.selectionField: [ {
+    position: 160
+  } ]
+  TotalAmount;
+
+  @EndUserText.label: 'Data Source'
+  @UI.identification: [ {
+    position: 190,
+    label: 'Data Source'
+  } ]
+  @UI.lineItem: [ {
+    position: 190,
+    label: 'Data Source'
+  } ]
+  @UI.selectionField: [ {
+    position: 190
+  } ]
+  TypeDataSource;
+
+  @EndUserText.label: 'Ikey'
+  @UI.identification: [ { position: 200 , label: 'Ikey' },
+    { position: 11, label: 'Phát hành', type: #FOR_ACTION, dataAction: 'CreateInvoice' },
+    { position: 12, label: 'Xoá nháp', type: #FOR_ACTION, dataAction: 'DeleteInvoiceDraft' },
+    { position: 13, label: 'Điều chỉnh', type: #FOR_ACTION, dataAction: 'AdjustInvoice' },
+    { position: 14, label: 'Thay thế', type: #FOR_ACTION, dataAction: 'ReplaceInvoice' } ]
+  @UI.lineItem: [ {
+    position: 200 ,
+    label: 'Ikey'
+  //    type: #WITH_INTENT_BASED_NAVIGATION,
+  //    semanticObject: 'InvoiceLog',
+  //    semanticObjectAction: 'display',
+  //    semanticObjectBinding: [{
+  //        element: 'Ikey',
+  //        localElement: 'Ikey'
+  //     }]
+  },
+    { position: 11, label: 'Phát hành', type: #FOR_ACTION, dataAction: 'CreateInvoice' },
+    { position: 12, label: 'Xoá nháp', type: #FOR_ACTION, dataAction: 'DeleteInvoiceDraft' },
+    { position: 13, label: 'Điều chỉnh', type: #FOR_ACTION, dataAction: 'AdjustInvoice' },
+    { position: 14, label: 'Thay thế', type: #FOR_ACTION, dataAction: 'ReplaceInvoice' }]
+  @UI.selectionField: [ {
+    position: 200
+  } ]
+  //  @Consumption.semanticObject: 'InvoiceLog'
+  //  @Consumption.semanticObjectMapping.additionalBinding: [{
+  //        element: 'Ikey',
+  //        localElement: 'Ikey'
+  //     }]
+  Ikey;
+
+  @EndUserText.label: 'Serial'
+  @UI.identification: [ {
+    position: 210 ,
+    label: 'Serial'
+  } ]
+  @UI.lineItem: [ {
+    position: 210 ,
+    label: 'Serial'
+  } ]
+  @UI.selectionField: [ {
+    position: 210
+  } ]
+  Serial;
+
+  @EndUserText.label: 'Invoice No'
+  @UI.identification: [ {
+    position: 220 ,
+    label: 'Invoice No'
+  } ]
+  @UI.lineItem: [ {
+    position: 220 ,
+    label: 'Invoice No'
+  } ]
+  @UI.selectionField: [ {
+    position: 220
+  } ]
+  InvoiceNo;
+
+  @EndUserText.label: 'Status'
+  @UI.identification: [ {
+    position: 230 ,
+    label: 'Status'
+  } ]
+  @UI.lineItem: [ {
+    position: 230 ,
+    label: 'Status'
+  } ]
+  @UI.selectionField: [ {
+    position: 230
+  } ]
+  SapStatus;
+
+  @EndUserText.label: 'Message'
+  @UI.identification: [ {
+    position: 231 ,
+    label: 'Message'
+  } ]
+  @UI.lineItem: [ {
+    position: 231 ,
+    label: 'Message'
+  } ]
+  @UI.selectionField: [ {
+    position: 231
+  } ]
+  Message;
+
+  @EndUserText.label: 'Attachment'
+  @UI.identification: [ { position: 240 },
+                        { position: 09, label: 'Refresh', type: #FOR_ACTION, dataAction: 'RefreshInvoiceStatus' },
+                        { position: 10, label: 'Xem trước', type: #FOR_ACTION, dataAction: 'PreviewInvoice' } ]
+  @UI.lineItem: [
+    { position: 61 },
+    { position: 09, label: 'Refresh', type: #FOR_ACTION, dataAction: 'RefreshInvoiceStatus' },
+    { position: 10, label: 'Xem trước', type: #FOR_ACTION, dataAction: 'PreviewInvoice' }
+  ]
+  Attachment;
+
+  @UI.hidden:true
+  FileName;
+
+  @UI.hidden:true
+  MimeType;
+
+  @UI.identification: [ {
+    position: 250
+  } ]
+  @UI.lineItem: [ {
+    position: 250
+  } ]
+  @UI.selectionField: [ {
+    position: 250
+  } ]
+  CreatedBy;
+
+  @UI.identification: [ {
+    position: 260
+  } ]
+  @UI.lineItem: [ {
+    position: 260
+  } ]
+  @UI.selectionField: [ {
+    position: 260
+  } ]
+  CreatedAt;
+
+  @UI.identification: [ {
+    position: 270
+  } ]
+  @UI.lineItem: [ {
+    position: 270
+  } ]
+  @UI.selectionField: [ {
+    position: 270
+  } ]
+  LocalLastChangedBy;
+
+  @UI.identification: [ {
+    position: 280
+  } ]
+  @UI.lineItem: [ {
+    position: 280
+  } ]
+  @UI.selectionField: [ {
+    position: 280
+  } ]
+  LocalLastChangedAt;
+}

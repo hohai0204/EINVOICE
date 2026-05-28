@@ -1,0 +1,11 @@
+
+
+@EndUserText.label: 'Access control E-Invoice Easy'
+@MappingRole: true
+define role ZR_EINV_HDR {
+    grant 
+        select
+            on
+                ZR_EINV_HDR
+                    where ( CompanyCode ) = aspect pfcg_auth(F_BKPF_BUK, BUKRS, ACTVT = '03');
+}

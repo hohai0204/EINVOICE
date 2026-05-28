@@ -1,0 +1,76 @@
+managed implementation in class zbp_r_einv_var unique;
+strict ( 2 );
+
+with draft;
+define behavior for ZR_EINV_VAR alias Variant
+persistent table ztb_einv_var
+draft table ztb_einv_var_d
+lock master
+total etag LocalLastChangedAt
+authorization master ( instance )
+etag master LocalLastChangedAt
+early numbering
+{
+  create;
+  update;
+  delete;
+  field ( readonly : update ) VariantName;
+  field ( readonly )
+  CreatedBy, CreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
+
+  association _Item { create; with draft; }
+
+  draft action Resume;
+  draft action Activate optimized;
+  draft action Edit;
+  draft action Discard;
+  draft determine action Prepare;
+
+  mapping for ztb_einv_var
+    {
+      VariantName        = variant_name;
+      VariantDescription = variant_description;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+
+}
+
+define behavior for zi_einv_var_i alias VariantItem
+persistent table ztb_einv_var_i
+draft table ztb_einv_var_i_d
+lock dependent by _Header
+authorization dependent by _Header
+etag master LocalLastChangedAt
+early numbering
+{
+  update;
+  delete;
+  //  field ( readonly : update ) VariantName, Line;
+  field ( readonly )
+    VariantName, Line, CreatedBy, CreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
+  field ( mandatory ) Zoption, Zsign, Zlow;
+  association _Header { with draft; }
+
+  determination setItemLine on save { create; update; }
+
+  mapping for ztb_einv_var_i
+    {
+      VariantName        = variant_name;
+      Line               = line;
+      Zoption            = zoption;
+      Zsign              = zsign;
+      Zlow               = zlow;
+      Zhigh              = zhigh;
+      ValueDesc          = value_desc;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+
+}

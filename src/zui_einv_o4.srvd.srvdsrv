@@ -1,0 +1,12 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_EINV_HDR'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_EINV_HDR'
+  }
+}
+define service ZUI_EINV_O4
+  provider contracts odata_v4_ui {
+  expose ZC_EINV_HDR as Invoice;
+}

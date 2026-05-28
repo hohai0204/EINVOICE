@@ -1,0 +1,38 @@
+managed implementation in class zbp_r_einv_copilot unique;
+strict ( 2 );
+
+define behavior for zr_einv_copilot alias InvoiceCopilot
+persistent table ztb_einv_hdr
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( readonly : update ) CompanyCode, FiscalYear, AccountingDocument;
+
+
+  mapping for ztb_einv_hdr
+    {
+      CompanyCode        = company_code;
+      FiscalYear         = fiscal_year;
+      AccountingDocument = accounting_document;
+      Ikey               = ikey;
+      Serial             = serial;
+      InvoiceNo          = invoice_no;
+      TypeDataSource          = type_data_source;
+      Message            = message;
+      SapStatus          = sap_status;
+      EasyStatus         = easy_status;
+      Attachment         = attachment;
+      Filename           = file_name;
+      MimeType           = mime_type;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+
+}

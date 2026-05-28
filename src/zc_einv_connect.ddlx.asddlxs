@@ -1,0 +1,152 @@
+@Metadata.layer: #CORE
+@UI.headerInfo.title.type: #STANDARD
+@UI.headerInfo.title.value: 'Uuid'
+@UI.headerInfo.description.type: #STANDARD
+@UI.headerInfo.description.value: 'Uuid'
+annotate view ZC_EINV_CONNECT with
+{
+  @EndUserText.label: 'Uuid'
+  @UI.facet: [ {
+    label: 'General Information',
+    id: 'GeneralInfo',
+    purpose: #STANDARD,
+    position: 10 ,
+    type: #IDENTIFICATION_REFERENCE
+  } ]
+  @UI.identification: [ {
+    position: 10 ,
+    label: 'Uuid'
+  } ]
+  @UI.lineItem: [ {
+    position: 10 ,
+    label: 'Uuid'
+  }, { position: 10, label: 'Health Check', type: #FOR_ACTION, dataAction: 'healtyCheck' }
+  ]
+  @UI.selectionField: [ {
+    position: 10
+  } ]
+  Uuid;
+
+  @EndUserText.label: 'Company'
+  @UI.identification: [ {
+    position: 20 ,
+    label: 'CompanyCode'
+  } ]
+  @UI.lineItem: [ {
+    position: 20 ,
+    label: 'CompanyCode'
+  } ]
+  @UI.selectionField: [ {
+    position: 20
+  } ]
+  CompanyCode;
+
+  @EndUserText.label: 'Domain'
+  @UI.identification: [ {
+    position: 21 ,
+    label: 'Domain'
+  } ]
+  @UI.lineItem: [ {
+    position: 21 ,
+    label: 'Domain'
+  } ]
+  @UI.selectionField: [ {
+    position: 21
+  } ]
+  Zdomain;
+
+  @EndUserText.label: 'User'
+  @UI.identification: [ {
+    position: 30 ,
+    label: 'User'
+  } ]
+  @UI.lineItem: [ {
+    position: 30 ,
+    label: 'User'
+  } ]
+  @UI.selectionField: [ {
+    position: 30
+  } ]
+  UserInt;
+
+  @EndUserText.label: 'Password'
+  @UI.identification: [ {
+    position: 40 ,
+    label: 'Password'
+  } ]
+  @UI.lineItem: [ {
+    position: 40 ,
+    label: 'Password'
+  } ]
+  @UI.selectionField: [ {
+    position: 40
+  } ]
+  PassInt;
+
+  @EndUserText.label: 'Active'
+  @UI.identification: [ {
+    position: 60
+  } ]
+  @UI.lineItem: [ {
+    position: 60
+  } ]
+  @UI.selectionField: [ {
+    position: 60
+  } ]
+  IsActive;
+
+  @UI.identification: [ {
+    position: 70
+  } ]
+  @UI.lineItem: [ {
+    position: 70
+  } ]
+  @UI.selectionField: [ {
+    position: 70
+  } ]
+  CreatedBy;
+
+  @UI.identification: [ {
+    position: 80
+  } ]
+  @UI.lineItem: [ {
+    position: 80
+  } ]
+  @UI.selectionField: [ {
+    position: 80
+  } ]
+  CreatedAt;
+
+  @UI.identification: [ {
+    position: 90
+  } ]
+  @UI.lineItem: [ {
+    position: 90
+  } ]
+  @UI.selectionField: [ {
+    position: 90
+  } ]
+  LocalLastChangedBy;
+
+  @UI.identification: [ {
+    position: 100
+  } ]
+  @UI.lineItem: [ {
+    position: 100
+  } ]
+  @UI.selectionField: [ {
+    position: 100
+  } ]
+  LocalLastChangedAt;
+
+  @UI.identification: [ {
+    position: 110
+  } ]
+  @UI.lineItem: [ {
+    position: 110
+  } ]
+  @UI.selectionField: [ {
+    position: 110
+  } ]
+  LastChangedAt;
+}

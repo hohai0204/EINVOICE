@@ -1,0 +1,12 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_EINV_LOG'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_EINV_LOG'
+  }
+}
+define service ZUI_EINV_LOG
+  provider contracts odata_v4_ui {
+  expose ZC_EINV_LOG as Log;
+}
